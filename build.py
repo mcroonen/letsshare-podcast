@@ -106,13 +106,12 @@ def duration(value):
         return ""
     if value.isdigit():
         total = int(value)
-        return f"{total // 60} min"
+        return f"{total} sec" if total < 60 else f"{total // 60} min"
     parts = [int(p) for p in value.split(":") if p.isdigit()]
-    if len(parts) == 3:
-        return f"{parts[0] * 60 + parts[1]} min"
-    if len(parts) == 2:
-        return f"{parts[0]} min"
-    return value
+    if len(parts) not in (2, 3):
+        return value
+    total = sum(n * 60 ** i for i, n in enumerate(reversed(parts)))
+    return f"{total} sec" if total < 60 else f"{total // 60} min"
 
 
 EMPTY = '<p class="lead">De eerste aflevering komt binnenkort. Volg ons op Spotify, dan mis je niets.</p>'
