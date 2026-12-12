@@ -4,9 +4,9 @@
   "intro": "Marcel Croonen en Pieter Kops beantwoorden in elke aflevering één praktische vraag over Microsoft 365. Zonder vakjargon, zonder verkooppraat.",
   "base_url": "https://letsshare.nl",
   "domain": "letsshare.nl",
-  "feed_url": "",
+  "feed_url": "https://anchor.fm/s/11b5efb20/podcast/rss",
   "links": {
-    "spotify": "",
+    "spotify": "https://open.spotify.com/show/4niCWRVF34cxpi9CPxRytu",
     "youtube": "",
     "apple": "",
     "linkedin": ""

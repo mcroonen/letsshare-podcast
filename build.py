@@ -2,8 +2,8 @@
 """Bouwt de Let's Share!-website naar de map _site.
 
 Afleveringen komen uit de RSS-feed (feed_url in site.json, of de omgevingsvariabele
-FEED_URL). Zonder feed worden de voorbeeldafleveringen uit data/sample-episodes.json
-gebruikt. Alleen de Python-standaardbibliotheek is nodig.
+FEED_URL). Zonder feed toont de site "binnenkort". Lokaal testen met voorbeelden:
+SAMPLE_EPISODES=1 python3 build.py. Alleen de Python-standaardbibliotheek is nodig.
 """
 import html
 import json
@@ -106,13 +106,15 @@ def duration(value):
         return ""
     if value.isdigit():
         total = int(value)
-        return f"{total // 60} min"
+        return f"{total} sec" if total < 60 else f"{total // 60} min"
     parts = [int(p) for p in value.split(":") if p.isdigit()]
-    if len(parts) == 3:
-        return f"{parts[0] * 60 + parts[1]} min"
-    if len(parts) == 2:
-        return f"{parts[0]} min"
-    return value
+    if len(parts) not in (2, 3):
+        return value
+    total = sum(n * 60 ** i for i, n in enumerate(reversed(parts)))
+    return f"{total} sec" if total < 60 else f"{total // 60} min"
+
+
+EMPTY = '<p class="lead">De eerste aflevering komt binnenkort. Volg ons op Spotify, dan mis je niets.</p>'
 
 
 # ---------- afleveringen laden ----------
@@ -127,8 +129,10 @@ def load_feed(url):
         notes = it.findtext(CONTENT + "encoded") or it.findtext("description") or ""
         enc = it.find("enclosure")
         nr = it.findtext(ITUNES + "episode")
+        trailer = (it.findtext(ITUNES + "episodeType") or "").strip().lower() == "trailer"
         episodes.append({
-            "number": int(nr) if nr and nr.isdigit() else len(items) - i,
+            "trailer": trailer,
+            "number": 0 if trailer else (int(nr) if nr and nr.isdigit() else len(items) - i),
             "title": title,
             "summary": plain(it.findtext(ITUNES + "summary") or notes),
             "date": nl_date(it.findtext("pubDate")),
@@ -145,17 +149,22 @@ def load_episodes(cfg):
     if url:
         print(f"Feed ophalen: {url}")
         eps = load_feed(url)
-    else:
-        print("Geen feed ingesteld: voorbeeldafleveringen gebruikt.")
+    elif os.environ.get("SAMPLE_EPISODES"):
+        print("Geen feed: voorbeeldafleveringen gebruikt (alleen voor testen).")
         eps = json.loads((ROOT / "data" / "sample-episodes.json").read_text(encoding="utf-8"))
+    else:
+        print("Geen feed ingesteld: nog geen afleveringen.")
+        eps = []
     eps.sort(key=lambda x: x["number"], reverse=True)
+    for ep in eps:
+        ep["label"] = "Trailer" if ep.get("trailer") else f'#{ep["number"]:02d}'
     used = set()
     for ep in eps:
         slug = slugify(ep["title"])
         while slug in used:
             slug += "-2"
         used.add(slug)
-        ep["slug"] = f'{ep["number"]:02d}-{slug}'
+        ep["slug"] = "trailer" if ep.get("trailer") else f'{ep["number"]:02d}-{slug}'
         ep["notes"] = clean_notes(ep.get("notes", ""))
     return eps
 
@@ -230,7 +239,7 @@ def footer(cfg, prefix):
 
 def card(ep, prefix):
     return (f'<a class="card" href="{prefix}afleveringen/{ep["slug"]}/index.html">'
-            f'<span class="nr">#{ep["number"]:02d}</span>'
+            f'<span class="nr">{ep["label"]}</span>'
             f'<span class="t">{e(ep["title"])}</span>'
             f'<span class="s">{e(ep["summary"])}</span></a>')
 
@@ -267,7 +276,7 @@ def build_home(cfg, eps, agenda):
     latest_html = ""
     if latest:
         latest_html = f"""<div class="latest">
-        <span class="badge">Nieuw · #{latest['number']:02d}</span>
+        <span class="badge">Nieuw · {latest['label']}</span>
         <h2><a href="afleveringen/{latest['slug']}/index.html">{e(latest['title'])}</a></h2>
         <p>{e(latest['summary'])}</p>
         {player(latest)}
@@ -295,7 +304,7 @@ def build_home(cfg, eps, agenda):
 
 <section class="wrap first" id="afleveringen">
   <div class="section-head"><h2>Afleveringen</h2><a href="afleveringen/index.html">Alle afleveringen</a></div>
-  <div class="grid">{''.join(card(x, '') for x in eps[:6])}</div>
+  {('<div class="grid">' + ''.join(card(x, '') for x in eps[:6]) + '</div>') if eps else EMPTY}
 </section>
 
 <section class="wrap" id="agenda">
@@ -317,7 +326,7 @@ def build_home(cfg, eps, agenda):
 def build_list(cfg, eps):
     body = f"""<section class="wrap first">
   <div class="section-head"><h1 class="page-title">Alle afleveringen</h1></div>
-  <div class="grid">{''.join(card(x, '../') for x in eps)}</div>
+  {('<div class="grid">' + ''.join(card(x, '../') for x in eps) + '</div>') if eps else EMPTY}
 </section>"""
     write("afleveringen/index.html", page(cfg, "Alle afleveringen", body, prefix="../"))
 
@@ -327,7 +336,7 @@ def build_episode(cfg, ep):
     link = f'<p><a class="btn btn-mint" href="{e(ep["link"])}" rel="noopener">Open in je podcastapp</a></p>' if ep.get("link") else ""
     body = f"""<section class="wrap first">
   <article class="episode">
-    <span class="badge">Aflevering #{ep['number']:02d}</span>
+    <span class="badge">{'Trailer' if ep.get('trailer') else 'Aflevering ' + ep['label']}</span>
     <h1>{e(ep['title'])}</h1>
     <p class="meta">{e(meta)}</p>
     {player(ep)}
