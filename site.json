@@ -2,8 +2,8 @@
   "title": "Let's Share!",
   "tagline": "Eerlijke antwoorden over samenwerken in Microsoft 365",
   "intro": "Marcel Croonen en Pieter Kops beantwoorden in elke aflevering één praktische vraag over Microsoft 365. Zonder vakjargon, zonder verkooppraat.",
-  "base_url": "",
-  "domain": "",
+  "base_url": "https://letsshare.nl",
+  "domain": "letsshare.nl",
   "feed_url": "",
   "links": {
     "spotify": "",
@@ -14,7 +14,19 @@
   "question_form_url": "",
   "question_email": "",
   "hosts": [
-    {"name": "Marcel Croonen", "photo": "assets/marcel.png", "color": "mint", "bio": "[KORTE BIO MARCEL]", "linkedin": ""},
-    {"name": "Pieter Kops", "photo": "assets/pieter.png", "color": "coral", "bio": "[KORTE BIO PIETER]", "linkedin": ""}
+    {
+      "name": "Marcel Croonen",
+      "photo": "assets/marcel.png",
+      "color": "mint",
+      "bio": "[KORTE BIO MARCEL]",
+      "linkedin": ""
+    },
+    {
+      "name": "Pieter Kops",
+      "photo": "assets/pieter.png",
+      "color": "coral",
+      "bio": "[KORTE BIO PIETER]",
+      "linkedin": ""
+    }
   ]
 }

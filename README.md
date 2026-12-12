@@ -23,7 +23,7 @@ De website van de podcast **Let's Share!**, eerlijke antwoorden over samenwerken
 
 1. **Settings → Pages → Build and deployment → Source:** kies **GitHub Actions**.
 2. Eigen domein: zet de naam in `site.json` → `domain` en maak bij je registrar deze DNS-records aan:
-   - vier `A`-records voor het hoofddomein: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+   - vier `A`-records voor het hoofddomein (`@`): `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    - een `CNAME`-record voor `www` naar `mcroonen.github.io`
    Vul daarna het domein ook in bij **Settings → Pages → Custom domain** en zet **Enforce HTTPS** aan.
 
