@@ -5,6 +5,7 @@ Afleveringen komen uit de RSS-feed (feed_url in site.json, of de omgevingsvariab
 FEED_URL). Zonder feed toont de site "binnenkort". Lokaal testen met voorbeelden:
 SAMPLE_EPISODES=1 python3 build.py. Alleen de Python-standaardbibliotheek is nodig.
 """
+import datetime
 import html
 import json
 import os
@@ -294,7 +295,14 @@ def build_home(cfg, eps, agenda):
     agenda_items = "".join(
         f'<li><span class="d">{e(a["date"])}</span><span class="n">'
         + (f'<a href="{e(a["url"])}" rel="noopener">{e(a["name"])}</a>' if a.get("url") else e(a["name"]))
-        + f'</span><span class="p">{e(a["place"])}</span></li>' for a in agenda)
+        + f'</span><span class="p">{e(a["place"])}</span></li>' for a in agenda["events"])
+    if not agenda["events"]:
+        agenda_items = '<li><span class="n">Nieuwe events volgen binnenkort.</span></li>'
+    follow = ""
+    if agenda.get("communities"):
+        follow = ('<p class="follow">Communities die we volgen: '
+                  + ", ".join(f'<a href="{e(c["url"])}" rel="noopener">{e(c["name"])}</a>' for c in agenda["communities"])
+                  + "</p>")
     def bio_html(h):
         out = e(h["bio"])
         for text, url in (h.get("links") or {}).items():
@@ -327,7 +335,7 @@ def build_home(cfg, eps, agenda):
 <section class="wrap" id="agenda">
   <div class="panel">
     <div><h2>Let's Share... de agenda</h2><p>Meetups en events waar je andere Microsoft 365-gebruikers ontmoet.</p></div>
-    <ul class="agenda">{agenda_items}</ul>
+    <div class="agenda-wrap"><ul class="agenda">{agenda_items}</ul>{follow}</div>
   </div>
 </section>
 
@@ -375,6 +383,10 @@ def write(rel, content):
 def main():
     cfg = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
     agenda = json.loads((ROOT / "data" / "agenda.json").read_text(encoding="utf-8"))
+    if isinstance(agenda, list):
+        agenda = {"events": agenda, "communities": []}
+    today = datetime.date.today().isoformat()
+    agenda["events"] = [a for a in agenda["events"] if not a.get("end") or a["end"] >= today]
     eps = load_episodes(cfg)
     if OUT.exists():
         shutil.rmtree(OUT)
