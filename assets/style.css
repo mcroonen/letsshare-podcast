@@ -83,11 +83,13 @@ section { padding-top: 40px; padding-bottom: 40px; }
 .dark { background: var(--ink); color: var(--paper); }
 .dark h2 { color: var(--mint); font-size: 44px; line-height: 1; }
 .dark a { color: var(--paper); }
-.form-frame { flex: 1 1 420px; width: 100%; min-height: 560px; border: 0; border-radius: 16px; background: var(--white); }
+.form-frame { flex: 1 1 420px; width: 100%; min-height: 760px; border: 0; border-radius: 16px; background: var(--white); }
 
 /* Hosts */
 .hosts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-.host { background: var(--white); border-radius: 24px; padding: 28px; display: flex; gap: 20px; align-items: center; }
+.host { background: var(--white); border-radius: 24px; padding: 28px; display: flex; gap: 20px; align-items: flex-start; }
+.host p a { color: inherit; text-decoration: underline; text-decoration-color: var(--mint); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.host p a:hover { text-decoration-color: var(--coral); }
 .host .ring { flex: 0 0 120px; height: 120px; padding: 6px; border-radius: 50%; }
 .ring.mint { background: var(--mint); }
 .ring.coral { background: var(--coral); }
