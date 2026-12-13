@@ -285,9 +285,16 @@ def build_home(cfg, eps, agenda):
         f'<li><span class="d">{e(a["date"])}</span><span class="n">'
         + (f'<a href="{e(a["url"])}" rel="noopener">{e(a["name"])}</a>' if a.get("url") else e(a["name"]))
         + f'</span><span class="p">{e(a["place"])}</span></li>' for a in agenda)
+    def bio_html(h):
+        out = e(h["bio"])
+        for text, url in (h.get("links") or {}).items():
+            if url.startswith("https://"):
+                out = out.replace(e(text), f'<a href="{e(url)}" rel="noopener">{e(text)}</a>', 1)
+        return out
+
     hosts = "".join(
         f'<div class="host"><div class="ring {e(h["color"])}"><img src="{e(h["photo"])}" alt="{e(h["name"])}" width="108" height="108"></div>'
-        f'<div><h3>{e(h["name"])}</h3><p>{e(h["bio"])}</p>'
+        f'<div><h3>{e(h["name"])}</h3><p>{bio_html(h)}</p>'
         + (f'<p><a href="{e(h["linkedin"])}" rel="noopener">LinkedIn</a></p>' if h.get("linkedin") else "")
         + "</div></div>" for h in cfg["hosts"])
     body = f"""<div class="site-header">
