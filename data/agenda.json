@@ -1,16 +1,62 @@
 {
   "events": [
-    {"date": "13 jan 2027", "end": "2027-01-13", "name": "PBIG Avondsessie bij Axelio", "place": "Bunnik", "url": "https://pbig.nl/events/avondsessies/202701-axelio/"},
-    {"date": "4 t/m 6 mrt 2027", "end": "2027-03-06", "name": "Power BI Gebruikersdagen 2027", "place": "Jaarbeurs Utrecht", "url": "https://pbig.nl/events/gebruikersdagen-2027/power-bi-gebruikersdagen-2027/"},
-    {"date": "31 mei en 1 jun 2027", "end": "2027-06-01", "name": "Experts Live Netherlands 2027", "place": "NBC Nieuwegein", "url": "https://expertslive.nl/nl/"},
-    {"date": "26 jun 2027", "end": "2027-06-26", "name": "CollabDays Netherlands 2027", "place": "Van der Valk Vianen", "url": "https://netherlands.collabdays.org/"}
+    {
+      "date": "13 jan 2027",
+      "end": "2027-01-13",
+      "name": "PBIG Avondsessie bij Axelio",
+      "place": "Bunnik",
+      "url": "https://pbig.nl/events/avondsessies/202701-axelio/"
+    },
+    {
+      "date": "4 t/m 6 mrt 2027",
+      "end": "2027-03-06",
+      "name": "Power BI Gebruikersdagen 2027",
+      "place": "Jaarbeurs Utrecht",
+      "url": "https://pbig.nl/events/gebruikersdagen-2027/power-bi-gebruikersdagen-2027/"
+    },
+    {
+      "date": "31 mei en 1 jun 2027",
+      "end": "2027-06-01",
+      "name": "Experts Live Netherlands 2027",
+      "place": "NBC Nieuwegein",
+      "url": "https://expertslive.nl/nl/"
+    },
+    {
+      "date": "26 jun 2027",
+      "end": "2027-06-26",
+      "name": "CollabDays Netherlands 2027",
+      "place": "Van der Valk Vianen",
+      "url": "https://netherlands.collabdays.org/"
+    }
   ],
   "communities": [
-    {"name": "DDSCC", "url": "https://www.meetup.com/dutch-data-security-compliance-community/"},
-    {"name": "DIWUG", "url": "https://www.meetup.com/dutch-information-workers-user-group-diwug/"},
-    {"name": "Copilot Connect", "url": "https://www.meetup.com/copilotconnect/"},
-    {"name": "PBIG", "url": "https://pbig.nl/events/"},
-    {"name": "CollabDays", "url": "https://netherlands.collabdays.org/"},
-    {"name": "Experts Live", "url": "https://expertslive.nl/nl/"}
+    {
+      "name": "Intranet & Digital Workplace Community",
+      "url": "https://www.meetup.com/intranet-digital-workplace-community/"
+    },
+    {
+      "name": "DDSCC",
+      "url": "https://www.meetup.com/dutch-data-security-compliance-community/"
+    },
+    {
+      "name": "DIWUG",
+      "url": "https://www.meetup.com/dutch-information-workers-user-group-diwug/"
+    },
+    {
+      "name": "Copilot Connect",
+      "url": "https://www.meetup.com/copilotconnect/"
+    },
+    {
+      "name": "PBIG",
+      "url": "https://pbig.nl/events/"
+    },
+    {
+      "name": "CollabDays",
+      "url": "https://netherlands.collabdays.org/"
+    },
+    {
+      "name": "Experts Live",
+      "url": "https://expertslive.nl/nl/"
+    }
   ]
 }
