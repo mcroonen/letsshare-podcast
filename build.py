@@ -251,21 +251,31 @@ def player(ep):
 
 
 def question_block(cfg):
-    if cfg.get("question_form_url"):
-        form = (f'<iframe class="form-frame" src="{e(cfg["question_form_url"])}" '
-                f'title="Formulier: stel je vraag" loading="lazy"></iframe>')
+    url = (cfg.get("question_form_url") or "").replace("&embed=true", "").replace("?embed=true", "")
+    if url:
+        action = (f'<a class="btn btn-coral btn-big" href="{e(url)}" target="_blank" rel="noopener">'
+                  f'Stel je vraag <span aria-hidden="true">&rarr;</span>'
+                  f'<span class="sr-only"> (opent in een nieuw tabblad)</span></a>'
+                  f'<p class="small">Het formulier opent in Microsoft Forms. Invullen kost een minuut.</p>')
     elif cfg.get("question_email"):
-        form = (f'<div><a class="btn btn-coral" href="mailto:{e(cfg["question_email"])}">'
-                f'Mail je vraag naar {e(cfg["question_email"])}</a></div>')
+        action = (f'<a class="btn btn-coral btn-big" href="mailto:{e(cfg["question_email"])}">'
+                  f'Mail je vraag</a>')
     else:
-        form = "<div><p>[HIER KOMT HET MICROSOFT FORMS-FORMULIER]</p></div>"
+        action = "<p>[HIER KOMT HET MICROSOFT FORMS-FORMULIER]</p>"
     return f"""<section id="vraag" class="wrap">
-  <div class="panel dark">
+  <div class="panel dark ask">
     <div>
       <h2>Heb jij een vraag? Let's share!</h2>
       <p>Stel je vraag over Microsoft 365. De beste vragen beantwoorden we in een aflevering.</p>
     </div>
-    {form}
+    <div class="ask-side">
+      <ul class="ask-points">
+        <li>Elke vraag telt, ook de simpele.</li>
+        <li>Anoniem mag. Jij kiest of we je naam noemen.</li>
+        <li>Laat je e-mailadres achter, dan laten we het weten als je vraag in een aflevering komt.</li>
+      </ul>
+      {action}
+    </div>
   </div>
 </section>"""
 
