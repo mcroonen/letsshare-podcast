@@ -266,7 +266,7 @@ def question_block(cfg):
     return f"""<section id="vraag" class="wrap">
   <div class="panel dark ask">
     <div>
-      <h2>Heb jij een vraag? Let's share!</h2>
+      <h2>Heb jij een vraag? Let's Share!</h2>
       <p>Stel je vraag over Microsoft 365. De beste vragen beantwoorden we in een aflevering.</p>
     </div>
     <div class="ask-side">
